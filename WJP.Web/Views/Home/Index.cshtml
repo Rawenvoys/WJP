@@ -1,0 +1,223 @@
+﻿@model WJP.Common.ViewModels.HomePageViewModel
+@using WJP.Web.Consts;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .carousel-inner img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .card-height-90 {
+        height: 90px;
+        overflow: hidden;
+    }
+
+    .card-height-100 {
+        height: 100px;
+        overflow: hidden;
+    }
+
+
+
+    .dotCarousel {
+        padding: 0px 10px;
+        margin: 0 5px !important;
+    }
+
+    .captionContainer {
+        height: 100%;
+        top: 55%;
+        left: 24%;
+        font-size: 2.0em;
+        text-shadow: 2px 0 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000;
+    }
+
+   
+
+    .carousel-header {
+        font-size: 1.6em !important;
+    }
+
+    .readMoreButton {
+        margin: 180px 0px 0px 0px;
+        display: inline-block;
+        padding: 0 25px;
+        border: 1px solid;
+        font-size: 13px;
+        line-height: 40px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        cursor: pointer;
+        color: white;
+    }
+
+    .squared {
+    }
+
+    .card-img {
+        border-bottom-left-radius: 3px;
+        border-bottom-right-radius: 3px;
+        padding: 5px;
+    }
+
+    .card-img-overlay {
+        height: 40px;
+    }
+
+    .readMoreButton:hover {
+        color: white;
+    }
+
+    .readMoreButton:visited {
+        color: white;
+    }
+</style>
+
+
+<div id="indexDiv" style="font-family: 'Bree Serif'; font-size: 14px;">
+    <div class="container" style="padding-left:14px;">
+        <div id="demo" class="carousel slide" data-ride="carousel" style="margin:2px;">
+
+            <!-- Indicators -->
+            <ul class="carousel-indicators">
+                <li data-target="#demo" data-slide-to="0" class="dotCarousel"></li>
+                <li data-target="#demo" data-slide-to="1" class="active dotCarousel"></li>
+                <li data-target="#demo" data-slide-to="2" class="dotCarousel"></li>
+            </ul>
+
+            <!-- The slideshow -->
+            <div class="carousel-inner">
+                <div class="carousel-item">
+                    <a href="/wpis/moje-ulubione-pytanie">
+                        <img src="~/Images/wjp_harcerstwo_1_wpis.jpg" width="800" height="400" />
+                        <div class="carousel-caption captionContainer">
+                            <h3 class="carousel-header">Harcerstwo to przygoda życia…</h3>
+                            <p>… nawet dla dorosłych!</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="carousel-item active">
+                    <a href="/wpis/czesc-wszedzie-jest-pieknie">
+                        <img src="~/Images/wjp_o_mnie.jpg" width="800" height="400" />
+                        <div class="carousel-caption captionContainer">
+                            <h3 class="carousel-header">Poznaj mnie!</h3>
+                            <p>Sprawdź, co znajdziesz na blogu</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="carousel-item">
+                    <a href="/wpis/czarnobyl-zwiedzanie-informacje-praktyczne-koszt">
+                        <img src="https://i.ibb.co/GP8Ytsh/chernobyl1.jpg" width="800" height="400" />
+                        <div class="carousel-caption captionContainer">
+                            <h3 class="carousel-header">
+                                Czarnobyl – Zwiedzanie, informacje praktyczne, koszt
+                            </h3>
+                            <p>
+                            @*<b><i></i></b>*@
+                            </p>
+
+                        </div>
+                    </a>
+                </div>
+
+
+
+            </div>
+
+            <!-- Left and right controls -->
+            <a class="carousel-control-prev" href="#demo" data-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </a>
+            <a class="carousel-control-next" href="#demo" data-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </a>
+        </div>
+
+    </div>
+
+    @if (Model != null)
+    {
+        <div class="container" style="padding-top:20px;">
+            @if (Model.TripPosts != null && Model.TripPosts.Count > 0)
+            {
+                <div class="row" id="tripPostsDiv">
+                    @foreach (var tripPost in Model.TripPosts)
+                    {
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img class="card-img" src="@tripPost.ImageUrl" alt="Bologna">
+                                <div class="card-img-overlay">
+                                    @{
+                                        //In future move to UrlHelper when we move Const/Url to Common project.
+                                        string url = string.Empty;
+                                        switch (tripPost.CategoryName)
+                                        {
+                                            case "EUROPA":
+                                                url = "/" + Urls.EUROPE;
+                                                break;
+                                            case "AMERYKA PÓŁNOCNA":
+                                                url = "/" + Urls.NORTH_AMERICA;
+                                                break;
+                                        }
+                                    }
+                                    <a href="@url" class="btn btn-light btn-sm">@tripPost.CategoryName</a>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title tripTitle">
+                                        @tripPost.Title
+                                    </h4>
+                                    <small class="text-muted cat">
+                                    </small>
+                                    <p class="card-text">@tripPost.Content</p>
+                                    <a href="/wpis/@tripPost.ShortURL">
+                                        <input class="btn btn-info" value="Czytaj dalej" type="button">
+                                    </a>
+                                </div>
+                                <div class="card-footer text-muted d-flex justify-content-between bg-transparent border-top-0">
+                                    <div class="views">
+                                        @tripPost.CreateDate
+                                    </div>
+                                    <div class="stats">
+                                        @*<i class="fa fa-comment"></i> 12*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.OtherPosts != null && Model.OtherPosts.Count > 0)
+            {
+                <div class="row" id="otherPostsDiv">
+                    @foreach (var otherPost in Model.OtherPosts)
+                    {
+                        <div class="col-md-4" style="padding-top:20px;">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3 class="card-title card-height-90">@otherPost.Title</h3>
+                                    <h5 class="card-subtitle mb-2 text-muted">@otherPost.CreateDate</h5>
+                                    <p class="card-text card-height-100">@otherPost.Content</p>
+                                    <a href="/wpis/@otherPost.ShortURL" class="card-link float-right">Czytaj więcej</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="container" style="padding-top:20px;">
+
+        </div>
+    }
+</div>
+
+

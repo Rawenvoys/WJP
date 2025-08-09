@@ -1,0 +1,164 @@
+﻿@model WJP.Common.ViewModels.AddPostViewModel
+@using WJP.Web.Consts;
+@using WJP.Common.Helpers;
+@using WJP.Common.Enums;
+
+@{
+    ViewBag.Title = "AddPost";
+    Layout = "~/Views/Shared/_OwnerLayout.cshtml";
+}
+
+<script src="~/Scripts/SiteScripts/PostHelper.js"></script>
+<script>
+    function fillShortUrl() {
+        $('#titleInput').change(function () {
+            var title = $('#titleInput').val();
+            var shortUrl = window.location.origin + '/wpis/' + Post.GenerateShortURL(title);
+            $('#shortUrlInput').val(shortUrl);
+        });
+    };
+
+    $(document).ready(function () {
+        fillShortUrl();
+    });
+
+</script>
+
+<h2>Dodaj post</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Tytuł:</label>
+
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", @id = "titleInput" } })
+                @*@Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })*@
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">URL:</label>
+            <div class="col-md-10">
+                <input type="text" disabled="disabled" id="shortUrlInput" class="form-control" placeholder="Adres URL" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Kategoria:</label>
+
+            <div class="col-md-10">
+                <select>
+                    <option selected value="1">
+                        Harcerstwo
+                    </option>
+                    <option value="2">
+                        Motywacja
+                    </option>
+                    <option value="4">
+                        Planowanie
+                    </option>
+                    <option value="8">
+                        Europa
+                    </option>
+                    <option value="16">
+                        Ameryka Północna
+                    </option>
+                </select>
+                @*@Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })*@
+                @*@Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })*@
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Treść posta:</label>
+
+            <div id="textFormatButtonsDiv" style="padding-left:5px;">
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Pogrubienie" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-bold icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Podkreślenie" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-underline icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Kursywa" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-italic icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Nowy akapit" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-paragraph-left icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Dodaj obrazek" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-image icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Cytat" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-quote icon"></span>
+                </button>
+
+                <button class="button shadowed" type="button" data-role="popover"
+                        data-popover-text="Dodaj listę" data-popover-position="bottom" data-hide-on-leave="true">
+                    <span class="mif-list2 icon"></span>
+                </button>
+            </div>
+
+
+            <div class="col-md-10">
+                <textarea style=" resize:vertical" class="form-control" rows="30" name="Content"></textarea>
+                @*@Html.ValidationMessageFor(model => model.Content, "", new { @class = "text-danger" })*@
+            </div>
+        </div>
+
+
+
+
+        @* Bottom buttons *@
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <a href="~/@UrlManager.GetUrl(Urls.POSTS, ViewBag.PageType)" class="button alert button-100">
+                    <span class="icon">
+                        <span class="mif-exit"></span>
+                    </span>
+                    Anuluj
+                </a>
+
+                <a href="" class="button info button-100">
+                    <span class="icon">
+                        <span class="mif-eye"></span>
+                    </span>
+                    Podgląd
+                </a>
+
+                <a class="button success button-100" onclick="Post.Add();" style="color:white;">
+                    <span class="icon">
+                        <span class="mif-earth"></span>
+                    </span>
+                    Opublikuj
+                </a>
+
+                <input type="submit" id="addPostInput" hidden>
+
+            </div>
+        </div>
+    </div>
+}
+
+<div style="padding-bottom:20px;"/>
+

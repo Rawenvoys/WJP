@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WJP.Common.ViewModels
+{
+    public class TripPostViewModel
+    {
+        public string ImageUrl { get; set; }
+        public string Title { get; set; }
+        public string Content { get; set; }
+        public string CategoryName { get; set; }
+        public string CreateDate { get; set; }
+        public string ShortURL { get; set; }
+    }
+}

@@ -1,0 +1,89 @@
+﻿@model WJP.Common.ViewModels.PostManageListViewModel
+@using WJP.Web.Consts;
+@using WJP.Common.Helpers;
+
+<h2>Posty:</h2>
+<div style="padding-bottom: 10px;">
+    <a href="/@UrlManager.GetUrl(Urls.ADD_POST, ViewBag.PageType)" class="button success shadowed button-100">
+        <span class="icon">
+            <span class="mif-file-empty"></span>
+        </span>
+        Dodaj
+    </a>
+</div>
+
+@if (Model.Posts.Count > 0)
+{
+    <table class="table compact" data-show-search="false" data-role="table">
+        <thead>
+            <tr>
+                <th>Tytuł</th>
+                <th class="sortable-column sort-desc">Data</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var post in Model.Posts)
+            {
+                <tr>
+                    <td>@post.Title</td>
+                    <td>@post.CreateDate</td>
+                    <td>
+                        @*<a href="" class="button dark shadowed button-100 disabled">
+                                <span class="icon">
+                                    <span class="mif-pencil"></span>
+                                </span>
+                                Edytuj
+                            </a>*@
+
+                        <a href="/wpis/@post.ShortURL" class="button info shadowed button-100">
+                            <span class="icon">
+                                <span class="mif-eye"></span>
+                            </span>
+                            Podgląd
+                        </a>
+                        @if (!post.IsDeleted)
+                        {
+                            <a href="~/@UrlManager.GetUrl(Urls.DELETE_POST, ViewBag.PageType)/@post.Id" class="button alert shadowed button-100">
+                                <span class="icon">
+                                    <span class="mif-bin"></span>
+                                </span>
+                                Usuń
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="~/@UrlManager.GetUrl(Urls.UNDELETE_POST, ViewBag.PageType)/@post.Id" class="button success shadowed button-100">
+                                <span class="icon">
+                                    <span class="mif-cross"></span>
+                                </span>
+                                Przywróć
+                            </a>
+                        }
+                        @if (!post.IsDeleted && post.IsPreview)
+                        {
+                            <a href="~/@UrlManager.GetUrl(Urls.PUBLISH_POST, ViewBag.PageType)/@post.Id" class="button success shadowed button-100">
+                                <span class="icon">
+                                    <span class="mif-earth"></span>
+                                </span>
+                                Publikuj
+                            </a>
+                        }
+                        @*<a href="~/@Urls.OWNER_REMOVE_MESSAGE/@message.Id" class="button alert shadowed">
+                                <span class="icon">
+                                    <span class="mif-cross"></span>
+                                </span>
+                                Usuń
+                            </a>*@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="center" style="width:100%">
+        <i>Brak postów do wyświetlenia</i>
+    </div>
+}

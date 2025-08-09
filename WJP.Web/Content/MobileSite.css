@@ -1,0 +1,81 @@
+﻿body {
+}
+
+@media (max-width: 700px) {
+    #postContent {
+        font-size: 16px !important;
+    }
+
+        #postContent > h3 {
+            font-size: 20px;
+        }
+
+    #postDiv {
+        padding-right: 0px !important;
+    }
+
+    .postTitle {
+        font-size: 16px;
+    }
+
+    .right-quote > p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1300px) {
+    #sidebarDiv {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-distributed .footer-left, .footer-distributed .footer-right {
+        text-align: center;
+    }
+
+    .footer-distributed .footer-right {
+        float: none !important;
+        margin: 0 auto 20px;
+    }
+
+    .footer-distributed .footer-left p.footer-links {
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 1200px) {
+    #fullScreen {
+        display: none;
+    }
+
+    #mobileScreen {
+        display: inherit;
+    }
+}
+
+@media (min-width: 1200px) {
+    #fullScreen {
+        display: inherit;
+    }
+
+    #mobileScreen {
+        display: none;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .form-section {
+        width: 100% !important;
+        padding: 0px 100px !important;
+    }
+}
+
+@media(max-width: 991px) {
+    .captionContainer {
+        left: 18% !important;
+        font-size: 1em !important;
+        top: 40% !important;
+    }
+}

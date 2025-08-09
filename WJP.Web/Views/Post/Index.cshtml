@@ -1,0 +1,93 @@
+﻿@model WJP.Common.ViewModels.PostListViewModel
+@using WJP.Common.Enums
+@using WJP.Web.Consts
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .card-height-55 {
+        height: 55px;
+        overflow: hidden;
+    }
+</style>
+
+<style>
+    .card-img {
+        border-bottom-left-radius: 3px;
+        border-bottom-right-radius: 3px;
+        padding: 5px;
+    }
+
+    .card-img-overlay {
+        height: 40px;
+    }
+</style>
+
+@*//LW: move style to class. Same style used in Home/Index.cshtml*@
+<div class="container" style="padding-left: 14px; font-family: 'Bree Serif'; font-size: 14px;">
+    <div class="row" style="padding-bottom:20px;">
+        @foreach (var post in Model.Posts)
+        {
+            if (post.PostType == (int)PostType.Europe || post.PostType == (int)PostType.NorthAmerica)
+            {
+                <div class="col-md-4">
+                    <div class="card">
+                        <img class="card-img" src="@post.ImageUrl" alt="Bologna">
+                        <div class="card-img-overlay">
+                            @{
+                                //LW: In future move to UrlHelper when we move Const/Url to Common project.
+                                string url = string.Empty;
+                                switch (post.CategoryName)
+                                {
+                                    case "EUROPA":
+                                        url = "/" + Urls.EUROPE;
+                                        break;
+                                    case "AMERYKA PÓŁNOCNA":
+                                        url = "/" + Urls.NORTH_AMERICA;
+                                        break;
+                                }
+                            }
+                            <a href="@url" class="btn btn-light btn-sm">@post.CategoryName</a>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                @post.Title
+                            </h4>
+                            <small class="text-muted cat">
+                            </small>
+                            <p class="card-text">@post.Content</p>
+                            <a href="/wpis/@post.ShortURL">
+                                <input class="btn btn-info" value="Czytaj dalej" type="button">
+                            </a>
+                        </div>
+                        <div class="card-footer text-muted d-flex justify-content-between bg-transparent border-top-0">
+                            <div class="views">
+                                @post.CreateDate
+                            </div>
+                            <div class="stats">
+                                @*<i class="fa fa-comment"></i> 12*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-6" style="padding-top:20px;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title card-height-55">@post.Title</h3>
+                            <h5 class="card-subtitle mb-2 text-muted">@post.CreateDate</h5>
+                            <p class="card-text">@post.Content</p>
+                            <a href="/wpis/@post.ShortURL" class="card-link float-right">Czytaj więcej</a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+
+        }
+    </div>
+</div>

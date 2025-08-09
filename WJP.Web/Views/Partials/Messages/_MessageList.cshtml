@@ -1,0 +1,49 @@
+﻿@model WJP.Common.ViewModels.MessageListViewModel
+@using WJP.Web.Consts;
+@using WJP.Common.Helpers;
+
+
+<h2>Wiadomości:</h2>
+@if (Model.Messages.Count > 0)
+{
+    <table class="table compact" data-show-search="false" data-role="table">
+        <thead>
+            <tr>
+                <th>Autor</th>
+                <th>E-mail</th>
+                <th class="sortable-column sort-asc">Data</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var message in Model.Messages)
+            {
+                <tr>
+                    <td>@message.Name</td>
+                    <td>@message.Email</td>
+                    <td>@message.CreateDate</td>
+                    <td>
+                        <a href="~/@UrlManager.GetUrl(Urls.MESSAGE, ViewBag.PageType)/@message.Id" class="button info shadowed">
+                            <span class="icon">
+                                <span class="mif-eye"></span>
+                            </span>
+                            Wyświetl
+                        </a>
+                        <a href="~/@UrlManager.GetUrl(Urls.REMOVE_MESSAGE, ViewBag.PageType)/@message.Id" class="button alert shadowed">
+                            <span class="icon">
+                                <span class="mif-bin"></span>
+                            </span>
+                            Usuń
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="center" style="width:100%">
+        <i>Brak wiadomości do wyświetlenia</i>
+    </div>
+}

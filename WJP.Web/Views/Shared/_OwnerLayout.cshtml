@@ -1,0 +1,78 @@
+﻿@using WJP.Web.Consts;
+@using WJP.Common.Helpers;
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Panel Właściciela</title>
+    <link rel="stylesheet" href="https://cdn.metroui.org.ua/v4.3.2/css/metro-all.min.css">
+    <script src="https://cdn.metroui.org.ua/v4.3.2/js/metro.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link href="~/Content/OwnerSite.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body>
+    <div data-role="navview" class="compacted" style="min-height: 100vh;">
+        <div class="navview-pane" >
+            <button class="pull-button">
+                <span class="default-icon-menu"></span>
+            </button>
+            <ul class="navview-menu">
+
+                <hr />
+                <li>
+                    <a href="~/@Urls.MAIN_PAGE">
+                        <span class="icon"><span class="mif-home"></span></span>
+                        <span class="caption">Blog</span>
+                    </a>
+                </li>
+                <hr />
+                <li>
+                    <a href="~/@UrlManager.GetUrl(Urls.POSTS, ViewBag.PageType)">
+                        <span class="icon"><span class="mif-file-empty"></span></span>
+                        <span class="caption">Wpisy</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="~/@UrlManager.GetUrl(Urls.MESSAGES, ViewBag.PageType)">
+                        <span class="icon"><span class="mif-bubble"></span></span>
+                        <span class="caption">Wiadomości</span>
+                    </a>
+                </li>
+
+                <li class="disabled">
+                    <a href="#">
+                        <span class="icon"><span class="mif-star-full"></span></span>
+                        <span class="caption">Subskrybenci</span>
+                    </a>
+                </li>
+
+                <li class="disabled">
+                    <a href="#">
+                        <span class="icon"><span class="mif-chart-line"></span></span>
+                        <span class="caption">Raporty</span>
+                    </a>
+                </li>
+
+                <hr />
+                <li>
+                    <a href="~/@Urls.LOGOUT">
+                        <span class="icon"><span class="mif-exit"></span></span>
+                        <span class="caption">Wyloguj</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="navview-content" @*style="height: 100vh;"*@>
+            <div class="container">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

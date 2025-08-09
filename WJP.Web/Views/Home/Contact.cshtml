@@ -1,0 +1,113 @@
+﻿@model WJP.Common.ViewModels.SaveSubscriberViewModel
+@{
+    ViewBag.Title = "Kontakt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .background-img {
+        position: absolute;
+        opacity: 0.6;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .rest-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    hr.solid {
+        border-top: 2px solid #aa9f9f;
+        border-radius: 5px;
+        width: 100px;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 0px 300px;
+    }
+
+    
+</style>
+
+<script src="~/Scripts/SiteScripts/DateHelper.js"></script>
+<script>
+    Contact = {
+        SaveMessage: function () {
+            var messageCreateDate = $("#messageCreateDate");
+            messageCreateDate.val(DateHelper.GetLocalDateNow());
+        },
+
+        SaveSubscriber: function () {
+            var subscriberCreateDate = $("#subscriberCreateDate");
+            subscriberCreateDate.val(DateHelper.GetLocalDateNow());
+        }
+    }
+</script>
+
+<div class="container" style="padding-left:14px;">
+    <div style="padding-top:10px;">
+
+    </div>
+
+    <div class="rest-content">
+        <hr class="solid" />
+        <div style="text-align: center; width:100%; font-family: 'Noto Serif',Georgia," Times New Roman",serif!important;">
+            <h3>Współpracuj ze mną</h3>
+        </div>
+
+        <div class="form-section">
+            @using (Html.BeginForm("SaveMessage", "Home", FormMethod.Post, new { id = "messageForm" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Imię" name="Name" required maxlength="50" />
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Adres E-mail" style="width:100% !important" required maxlength="100" name="Email" />
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Wiadomość" class="form-control" style="width:100%" required maxlength="4000" name="Content"></textarea>
+                </div>
+                <input type="hidden" id="messageCreateDate" name="CreateDate" />
+                <button type="submit" class="btn btn-primary" style="width:100%;"
+                        onclick="Contact.SaveMessage();">
+                    Wyślij wiadomość
+                </button>
+            }
+        </div>
+
+        <div style="text-align:center; padding-top:40px;">
+            <hr class="solid" />
+            @Html.Partial("~/Views/Partials/Common/_SendMessage.cshtml")
+        </div>
+
+        <div style="padding-top:40px; padding-bottom:40px; text-align:center; font-family: 'Noto Serif',Georgia," Times New Roman",serif!important;">
+            <hr class="solid" />
+            <h2>Bądź na bieżąco z najlepszymi wpisami</h2>
+            <p>Zasubskrybuj, aby otrzymywać informację o nowych wpisach i zbliżających się wydarzeniach</p>
+            <div class="form-section">
+                @using (Html.BeginForm("SaveSubscriber", "Home", FormMethod.Post, new { id = "subscriberForm" }))
+                {
+                    <div class="form-group">
+                        <input type="email" class="form-control" name="Email" placeholder="E-mail" required maxlength="100" />
+                    </div>
+                    <div style="text-align: center; padding-bottom:10px;">
+                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </div>
+                    <input type="hidden" id="subscriberCreateDate" name="CreateDate" />
+
+                    <button type="submit" class="btn btn-success" onclick="Contact.SaveSubscriber();" style="width:100%;">Subskrybuj</button>
+                }
+            </div>
+        </div>
+
+
+    </div>
+</div>

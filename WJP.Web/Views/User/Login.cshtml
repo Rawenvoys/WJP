@@ -1,0 +1,62 @@
+﻿@model WJP.Common.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+@{
+    //Html.RenderPartial("~/Views/Partials/_UnderConstruction.cshtml");
+}
+
+<style>
+    .prepend {
+        width: 100px !important;
+        text-align: right;
+    }
+
+    .div-padding-top-100 {
+        padding-top: 100px;
+    }
+
+    .width-40 {
+        width: 40%;
+    }
+</style>
+
+
+<div class="container div-padding-top-100 width-40" >
+    <h1>
+        Zaloguj się do swojego konta
+    </h1>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="grid">
+            <div class="row">
+                <div class="cell">
+                    <input id="Email" type="email" name="Email" data-role="input" data-prepend="Email: ">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cell">
+                    <input id="Password" type="password" name="Password" data-role="input" data-prepend="Password: ">
+                    <div style="text-align: center">
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cell">
+                    <input type="submit" style="width:100%;" class="button success" value="Zaloguj" />
+                    @*<button style="width:100%;" class="button success">Zaloguj</button>*@
+                </div>
+
+            </div>
+        </div>
+    }
+</div>

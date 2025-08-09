@@ -1,0 +1,7 @@
+User-agent: *
+
+Disallow: /login/
+Disallow: /login
+Disallow: /user/login
+
+Sitemap: https://wszedziejestpieknie.pl/sitemap.xml
